@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Избранное — TechStore{% endblock %}
+{% block content %}
+<section class="page-top"><div class="container"><div class="breadcrumbs"><a href="{{ url_for('index') }}">Главная</a> / Избранное</div><span class="eyebrow">СОХРАНЁННЫЙ ВЫБОР</span><h1>Избранное</h1><p>Товары, к которым хочется вернуться.</p></div></section>
+<section class="section container">{% if products %}<div class="product-grid">{% for p in products %}{% include "_product_card.html" %}{% endfor %}</div>{% else %}<div class="empty-state"><span>♡</span><h3>Пока ничего нет</h3><p>Добавляй понравившиеся товары в избранное.</p><a class="btn btn-primary" href="{{ url_for('catalog') }}">Открыть каталог</a></div>{% endif %}</section>
+{% endblock %}

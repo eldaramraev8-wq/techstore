@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Регистрация' if mode=='register' else 'Вход' }} — TechStore{% endblock %}
+{% block content %}
+<section class="auth-section container"><div class="auth-decoration"><span class="eyebrow">ТВОЙ МИР ТЕХНОЛОГИЙ</span><h2>Всё нужное.<br><span>В одном месте.</span></h2><p>Создай аккаунт, чтобы сохранять любимые товары и управлять заказами.</p><div class="auth-decoration-orb">T</div></div>
+<div class="auth-card"><a class="logo" href="{{ url_for('index') }}"><span class="logo-mark">T</span> tech<span>store</span></a><h1>{{ 'Создать аккаунт' if mode=='register' else 'С возвращением!' }}</h1><p>{{ 'Заполни данные, чтобы присоединиться к TechStore.' if mode=='register' else 'Войди в свой аккаунт TechStore.' }}</p>
+<form method="POST" class="stack-form">
+{% if mode=='register' %}<label>Имя<input class="form-control" name="name" placeholder="Как к тебе обращаться" required minlength="2"></label>{% endif %}
+<label>Электронная почта<input class="form-control" type="email" name="email" placeholder="name@example.com" required></label>
+<label>Пароль<input class="form-control" type="password" name="password" placeholder="Минимум 8 символов" required minlength="8"></label>
+<button class="btn btn-primary btn-full">{{ 'Зарегистрироваться' if mode=='register' else 'Войти в аккаунт' }}</button>
+</form><div class="auth-switch">{% if mode=='register' %}Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a>{% else %}Нет аккаунта? <a href="{{ url_for('register') }}">Зарегистрироваться</a>{% endif %}</div></div></section>
+{% endblock %}

@@ -1,0 +1,17 @@
+<article class="product-card">
+  <a class="product-image" href="{{ url_for('product', product_id=p.id) }}">
+    {% if p.old_price %}<span class="sale-tag">Выгодно</span>{% endif %}
+    <img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy" onerror="this.src='https://placehold.co/600x450/eaf0fa/52709d?text=TechStore'">
+  </a>
+  <div class="product-info">
+    <span class="product-category">{{ p.category_name }}</span>
+    <a class="product-name" href="{{ url_for('product', product_id=p.id) }}">{{ p.name }}</a>
+    <div class="product-rating"><span>★★★★★</span> <small>Новый товар</small></div>
+    <div class="product-bottom">
+      <div><strong class="price">{{ "{:,.0f}".format(p.price).replace(",", " ") }} ₸</strong>
+        {% if p.old_price %}<del>{{ "{:,.0f}".format(p.old_price).replace(",", " ") }} ₸</del>{% endif %}
+      </div>
+      <button class="add-button" data-add-cart="{{ p.id }}" aria-label="Добавить в корзину">+</button>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} — TechStore{% endblock %}
+{% block content %}
+<section class="container product-page">
+  <div class="breadcrumbs"><a href="{{ url_for('index') }}">Главная</a> / <a href="{{ url_for('catalog') }}">Каталог</a> / {{ product.name }}</div>
+  <div class="product-detail">
+    <div class="detail-image"><img src="{{ product.image }}" alt="{{ product.name }}" onerror="this.src='https://placehold.co/800x650/eaf0fa/52709d?text=TechStore'"></div>
+    <div class="detail-info"><span class="eyebrow">{{ product.category_name }}</span><h1>{{ product.name }}</h1><div class="product-rating"><span>★★★★★</span> <small>Новый товар</small></div><p class="detail-description">{{ product.description }}</p>
+      <div class="detail-price"><strong>{{ "{:,.0f}".format(product.price).replace(",", " ") }} ₸</strong>{% if product.old_price %}<del>{{ "{:,.0f}".format(product.old_price).replace(",", " ") }} ₸</del>{% endif %}</div>
+      <div class="stock-line"><span class="stock-dot"></span> В наличии: {{ product.stock }} шт.</div>
+      <div class="detail-actions"><button class="btn btn-primary" data-add-cart="{{ product.id }}">Добавить в корзину</button><button class="btn btn-outline favorite-button" data-favorite="{{ product.id }}">♡</button></div>
+      <div class="detail-perks"><div>✓ Официальная гарантия</div><div>✓ Проверка перед отправкой</div><div>✓ Поддержка покупателей</div></div>
+    </div>
+  </div>
+</section>
+<section class="section container"><div class="section-heading"><div><span class="eyebrow">ТЕБЕ МОЖЕТ ПОНРАВИТЬСЯ</span><h2>Похожие товары</h2></div></div><div class="product-grid">{% for p in related %}{% include "_product_card.html" %}{% endfor %}</div></section>
+{% endblock %}

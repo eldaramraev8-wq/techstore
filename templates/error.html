@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} — TechStore{% endblock %}
+{% block content %}<section class="empty-state error-page container"><span>{{ code }}</span><h1>{{ message }}</h1><p>Вернись на главную или продолжи покупки в каталоге.</p><a class="btn btn-primary" href="{{ url_for('index') }}">На главную</a></section>{% endblock %}

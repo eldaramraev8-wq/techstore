@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero-wrap"><div class="container">
+  <div class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow"><i></i> НОВЫЙ УРОВЕНЬ ТЕХНОЛОГИЙ</span>
+      <h1>Технологии для<br>твоих <span>больших идей.</span></h1>
+      <p>Выбирай устройства, которые вдохновляют создавать, работать и открывать новое. Всё необходимое — в одном месте.</p>
+      <div class="hero-buttons"><a class="btn btn-primary" href="{{ url_for('catalog') }}">Перейти в каталог <span>↗</span></a><a class="text-button" href="#categories">Смотреть категории</a></div>
+      <div class="hero-proof"><div class="proof-avatars"><b>T</b><b>+</b><b>★</b></div><span><strong>1000+ товаров</strong><br><small>для любых задач</small></span></div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-orbit"></div>
+      <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1100&q=90" alt="Современный ноутбук">
+      <div class="floating-note"><span class="note-dot"></span><div><strong>Технологии рядом</strong><small>Выбирай своё</small></div></div>
+      <div class="hero-number">01 <span>/ 04</span></div>
+    </div>
+  </div>
+  <div class="benefits">
+    <div><span class="benefit-icon">◇</span><div><strong>Проверенная техника</strong><small>Качество в деталях</small></div></div>
+    <div><span class="benefit-icon">↗</span><div><strong>Удобный выбор</strong><small>Всё в одном каталоге</small></div></div>
+    <div><span class="benefit-icon">⌁</span><div><strong>Поддержка клиентов</strong><small>Поможем с выбором</small></div></div>
+  </div>
+</div></section>
+<section class="section container" id="categories">
+  <div class="section-heading"><div><span class="eyebrow">КАТЕГОРИИ</span><h2>Найди своё устройство</h2><p>Техника под любые задачи и стиль жизни.</p></div><a class="view-all" href="{{ url_for('catalog') }}">Все категории <span>↗</span></a></div>
+  <div class="category-grid">
+    {% set category_images = {
+      'smartphones':'photo-1511707171634-5f897ff02aa9',
+      'laptops':'photo-1496181133206-80ce9b88a853',
+      'computers':'photo-1593642632823-8f785ba67e45',
+      'tablets':'photo-1544244015-0df4b3ffc6b0',
+      'headphones':'photo-1505740420928-5e560c06d30e',
+      'monitors':'photo-1527443224154-c4a3942d3acf',
+      'components':'photo-1591488320449-011701bb6704',
+      'accessories':'photo-1523275335684-37898b6baf30'
+    } %}
+    {% for c in categories %}
+    <a class="category-card" href="{{ url_for('catalog', category=c.slug) }}">
+      <div class="category-photo"><img src="https://images.unsplash.com/{{ category_images[c.slug] }}?auto=format&fit=crop&w=500&q=80" alt="{{ c.name }}" loading="lazy"></div>
+      <div><strong>{{ c.name }}</strong><small>{{ c.product_count }} товаров</small></div><span class="category-arrow">↗</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+<section class="section products-section"><div class="container">
+  <div class="section-heading"><div><span class="eyebrow">ВЫБОР TECHSTORE</span><h2>Популярные товары</h2><p>Техника, на которую стоит обратить внимание.</p></div><a class="view-all" href="{{ url_for('catalog') }}">Весь каталог <span>↗</span></a></div>
+  <div class="product-grid">{% for p in featured %}{% include "_product_card.html" %}{% endfor %}</div>
+</div></section>
+<section class="section container">
+  <div class="promo-banner"><div><span class="eyebrow">ТВОЯ СЛЕДУЮЩАЯ ПОКУПКА</span><h2>Выбирай умнее.<br>Создавай больше.</h2><p>Открой каталог и найди технику для своих идей.</p><a class="btn btn-white" href="{{ url_for('catalog') }}">Исследовать каталог ↗</a></div><div class="promo-art"><img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=850&q=85" alt="Ноутбук"></div></div>
+</section>
+<section class="section container"><div class="section-heading"><div><span class="eyebrow">СВЕЖЕЕ ПОСТУПЛЕНИЕ</span><h2>Новые товары</h2></div></div><div class="product-grid">{% for p in latest %}{% include "_product_card.html" %}{% endfor %}</div></section>
+{% endblock %}

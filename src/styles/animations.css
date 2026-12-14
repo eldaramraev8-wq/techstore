@@ -1,0 +1,41 @@
+@keyframes fade-up {
+  from {
+    opacity:0;
+    transform:translateY(12px)
+  }
+  to {
+    opacity:1;
+    transform:translateY(0)
+  }
+}
+@keyframes toast-in {
+  from {
+    opacity:0;
+    transform:translateY(10px)
+  }
+  to {
+    opacity:1;
+    transform:translateY(0)
+  }
+}
+main,.hero-content,.section-heading {
+  animation:fade-up .45s ease both
+}
+.product-card {
+  animation:fade-up .4s ease both
+}
+.primary-button,.add-button,.outline-button,.favorite-button,.category-card {
+  transition:all .2s ease
+}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {
+  outline:2px solid #7ca6ff;
+  outline-offset:2px
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important
+  }
+}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Корзина — TechStore{% endblock %}
+{% block content %}
+<section class="page-top"><div class="container"><div class="breadcrumbs"><a href="{{ url_for('index') }}">Главная</a> / Корзина</div><span class="eyebrow">ТВОЙ ВЫБОР</span><h1>Корзина</h1><p>Проверь товары перед оформлением заказа.</p></div></section>
+<section class="container cart-layout">
+<div class="cart-items">
+{% if items %}{% for item in items %}<article class="cart-item" data-cart-row="{{ item.id }}"><img src="{{ item.image }}" alt="{{ item.name }}"><div class="cart-item-info"><a href="{{ url_for('product',product_id=item.id) }}"><strong>{{ item.name }}</strong></a><small>{{ item.category_name if item.category_name is defined else 'TechStore' }}</small><strong class="price">{{ "{:,.0f}".format(item.price).replace(",", " ") }} ₸</strong></div><div class="quantity-control"><button data-qty="{{ item.id }}" data-change="-1">−</button><span>{{ item.quantity }}</span><button data-qty="{{ item.id }}" data-change="1">+</button></div><strong>{{ "{:,.0f}".format(item.line_total).replace(",", " ") }} ₸</strong><button class="remove-button" data-remove="{{ item.id }}" aria-label="Удалить">×</button></article>{% endfor %}
+{% else %}<div class="empty-state"><span>▱</span><h3>Корзина пока пуста</h3><p>Самое время найти что-нибудь интересное.</p><a class="btn btn-primary" href="{{ url_for('catalog') }}">Перейти в каталог</a></div>{% endif %}
+</div>
+{% if items %}<aside class="order-summary"><h3>Ваш заказ</h3><div class="summary-line"><span>Товары</span><strong>{{ items|length }} поз.</strong></div><div class="summary-line"><span>Доставка</span><strong>Уточняется</strong></div><div class="summary-total"><span>Итого</span><strong>{{ "{:,.0f}".format(total).replace(",", " ") }} ₸</strong></div><a class="btn btn-primary btn-full" href="{{ url_for('checkout') }}">Оформить заказ →</a><p class="summary-note">Это учебный проект. Реальная оплата не производится.</p></aside>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TechStore — электроника и техника для работы, учёбы и развлечений.">
+  <meta name="theme-color" content="#f5f8ff">
+  <title>{% block title %}TechStore — техника с умом{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <div class="announcement">Технологии ближе, чем кажется <span>•</span> Доставка по Казахстану</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="{{ url_for('index') }}"><span class="logo-mark">T</span> tech<span>store</span></a>
+      <nav class="main-nav">
+        <a href="{{ url_for('index') }}">Главная</a>
+        <a href="{{ url_for('catalog') }}">Каталог</a>
+        <a href="{{ url_for('catalog', category='laptops') }}">Ноутбуки</a>
+        <a href="{{ url_for('catalog', category='smartphones') }}">Смартфоны</a>
+      </nav>
+      <form class="header-search" action="{{ url_for('catalog') }}">
+        <span class="search-icon">⌕</span>
+        <input name="q" placeholder="Найти товар..." value="{{ request.args.get('q','') }}">
+        <button aria-label="Искать">Найти</button>
+      </form>
+      <div class="header-actions">
+        <a class="icon-link" href="{{ url_for('favorites') if current_user else url_for('login') }}" title="Избранное">♡</a>
+        <a class="icon-link cart-link" href="{{ url_for('cart') }}" title="Корзина">▱<span class="cart-count">{{ cart_count }}</span></a>
+        {% if current_user %}
+          <a class="account-link" href="{{ url_for('profile') }}">{{ current_user.name.split(' ')[0] }}</a>
+        {% else %}
+          <a class="account-link" href="{{ url_for('login') }}">Войти</a>
+        {% endif %}
+      </div>
+      <button class="mobile-menu" id="mobileMenu" aria-label="Открыть меню">☰</button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="{{ url_for('index') }}">Главная</a><a href="{{ url_for('catalog') }}">Каталог</a>
+      <a href="{{ url_for('favorites') if current_user else url_for('login') }}">Избранное</a>
+      <a href="{{ url_for('cart') }}">Корзина</a>
+      <a href="{{ url_for('profile') if current_user else url_for('login') }}">Аккаунт</a>
+    </div>
+  </header>
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="container flash-stack">
+          {% for category, message in messages %}<div class="flash {{ category }}">{{ message }}<button onclick="this.parentElement.remove()" aria-label="Закрыть">×</button></div>{% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div><a class="logo footer-logo" href="{{ url_for('index') }}"><span class="logo-mark">T</span> tech<span>store</span></a><p>Техника, которая помогает больше.</p></div>
+      <div><strong>Покупателям</strong><a href="{{ url_for('catalog') }}">Каталог</a><a href="{{ url_for('favorites') if current_user else url_for('login') }}">Избранное</a><a href="{{ url_for('profile') if current_user else url_for('login') }}">Мои заказы</a></div>
+      <div><strong>Информация</strong><a href="#">Доставка и оплата</a><a href="#">Гарантия</a><a href="#">Контакты</a></div>
+      <div><strong>TechStore</strong><p>Демонстрационный учебный проект</p><p>© 2026 TechStore</p></div>
+    </div>
+  </footer>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

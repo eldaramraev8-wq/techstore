@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/unsplash-api/:path*",
+      "destination": "https://unsplash.com/napi/:path*"
+    },
+    {
+      "source": "/((?!assets/).*)",
+      "destination": "/"
+    }
+  ]
+}

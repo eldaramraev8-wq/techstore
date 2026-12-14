@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Каталог — TechStore{% endblock %}
+{% block content %}
+<section class="page-top"><div class="container"><div class="breadcrumbs"><a href="{{ url_for('index') }}">Главная</a> / Каталог</div><span class="eyebrow">ВСЁ ДЛЯ ТЕХНОЛОГИЙ</span><h1>Каталог товаров</h1><p>Найди устройство, которое подходит именно тебе.</p></div></section>
+<section class="container catalog-layout">
+  <aside class="filters">
+    <div class="filter-head"><strong>Фильтры</strong><a href="{{ url_for('catalog') }}">Сбросить</a></div>
+    <form id="filterForm" action="{{ url_for('catalog') }}">
+      <input type="hidden" name="q" value="{{ q }}">
+      <div class="filter-group"><strong>Категории</strong>
+        <label class="filter-option"><input type="radio" name="category" value="" {% if not category %}checked{% endif %}> Все товары</label>
+        {% for c in categories %}<label class="filter-option"><input type="radio" name="category" value="{{ c.slug }}" {% if category==c.slug %}checked{% endif %}> {{ c.name }}</label>{% endfor %}
+      </div>
+      <div class="filter-group"><strong>Сортировка</strong><select name="sort" class="form-control"><option value="popular" {% if sort=='popular' %}selected{% endif %}>Популярные</option><option value="newest" {% if sort=='newest' %}selected{% endif %}>Сначала новые</option><option value="price_asc" {% if sort=='price_asc' %}selected{% endif %}>Сначала дешевле</option><option value="price_desc" {% if sort=='price_desc' %}selected{% endif %}>Сначала дороже</option></select></div>
+      <button class="btn btn-primary btn-full">Применить</button>
+    </form>
+  </aside>
+  <div class="catalog-content">
+    <div class="catalog-toolbar"><span>Найдено товаров: <strong>{{ total }}</strong></span><form action="{{ url_for('catalog') }}" class="catalog-search"><input name="q" value="{{ q }}" placeholder="Поиск по каталогу"><button>⌕</button>{% if category %}<input type="hidden" name="category" value="{{ category }}">{% endif %}</form></div>
+    {% if products %}<div class="product-grid">{% for p in products %}{% include "_product_card.html" %}{% endfor %}</div>
+    <div class="pagination">{% if page>1 %}<a href="{{ url_for('catalog',q=q,category=category,sort=sort,page=page-1) }}">← Назад</a>{% endif %}<span>Страница {{ page }} из {{ pages }}</span>{% if page<pages %}<a href="{{ url_for('catalog',q=q,category=category,sort=sort,page=page+1) }}">Далее →</a>{% endif %}</div>
+    {% else %}<div class="empty-state"><span>⌕</span><h3>Ничего не найдено</h3><p>Попробуй изменить запрос или выбрать другую категорию.</p><a class="btn btn-primary" href="{{ url_for('catalog') }}">Сбросить фильтры</a></div>{% endif %}
+  </div>
+</section>
+{% endblock %}
